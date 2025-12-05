@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Your Fitness Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="shortcut icon" href="https://i.postimg.cc/vZF5x38y/fitlogo.png" type="image/x-icon">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">FitTrack</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#workouts">Workouts</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#progress">Progress</a></li>
+            <li><a href="#profile">Profile</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD / HOME -->
+    <section id="home">
+        <h2 class="section-title fade-in">Your Fitness Dashboard</h2>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-icon"><i class="fas fa-walking"></i></div>
+                <div class="stat-value" id="stepsToday">0</div>
+                <div class="stat-label">Steps Today</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-value" id="caloriesBurned">0</div>
+                <div class="stat-label">Calories Burned</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon"><i class="fas fa-tint"></i></div>
+                <div class="stat-value" id="waterIntake">0</div>
+                <div class="stat-label">Water (Glasses)</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-value" id="activeMinutes">0</div>
+                <div class="stat-label">Active Minutes</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon"><i class="fas fa-heartbeat"></i></div>
+                <div class="stat-value" id="heartRate">72</div>
+                <div class="stat-label">Heart Rate (bpm)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKOUTS -->
+    <section id="workouts">
+        <h2 class="section-title">Workout Categories</h2>
+        <div class="workouts-grid">
+            <div class="workout-card">
+                <div class="workout-img"><i class="fas fa-running"></i></div>
+                <div class="workout-info">
+                    <h3 class="workout-title">Cardio</h3>
+                    <button class="workout-btn" onclick="startWorkout('Cardio')">Start Workout</button>
+                </div>
+            </div>
+            <div class="workout-card">
+                <div class="workout-img"><i class="fas fa-dumbbell"></i></div>
+                <div class="workout-info">
+                    <h3 class="workout-title">Strength</h3>
+                    <button class="workout-btn" onclick="startWorkout('Strength')">Start Workout</button>
+                </div>
+            </div>
+            <div class="workout-card">
+                <div class="workout-img"><i class="fas fa-spa"></i></div>
+                <div class="workout-info">
+                    <h3 class="workout-title">Yoga</h3>
+                    <button class="workout-btn" onclick="startWorkout('Yoga')">Start Workout</button>
+                </div>
+            </div>
+            <div class="workout-card">
+                <div class="workout-img"><i class="fas fa-bolt"></i></div>
+                <div class="workout-info">
+                    <h3 class="workout-title">HIIT</h3>
+                    <button class="workout-btn" onclick="startWorkout('HIIT')">Start Workout</button>
+                </div>
+            </div>
+            <div class="workout-card">
+                <div class="workout-img"><i class="fas fa-shoe-prints"></i></div>
+                <div class="workout-info">
+                    <h3 class="workout-title">Running</h3>
+                    <button class="workout-btn" onclick="startWorkout('Running')">Start Workout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOALS -->
+    <section id="goals">
+        <h2 class="section-title">Set Your Goals</h2>
+        <div class="goals-grid">
+            <div class="goal-card">
+                <h3 class="goal-title"><i class="fas fa-walking"></i> Daily Step Goal</h3>
+                <input type="number" class="goal-input" placeholder="e.g., 10000" id="stepGoal">
+                <button class="goal-btn" onclick="saveGoal('Daily Steps')">Save Goal</button>
+            </div>
+            <div class="goal-card">
+                <h3 class="goal-title"><i class="fas fa-tint"></i> Daily Water Goal</h3>
+                <input type="number" class="goal-input" placeholder="e.g., 8 glasses" id="waterGoal">
+                <button class="goal-btn" onclick="saveGoal('Daily Water')">Save Goal</button>
+            </div>
+            <div class="goal-card">
+                <h3 class="goal-title"><i class="fas fa-calendar-week"></i> Weekly Workout Goal</h3>
+                <input type="number" class="goal-input" placeholder="e.g., 5 days" id="workoutGoal">
+                <button class="goal-btn" onclick="saveGoal('Weekly Workouts')">Save Goal</button>
+            </div>
+            <div class="goal-card">
+                <h3 class="goal-title"><i class="fas fa-weight"></i> Weight Loss Goal</h3>
+                <input type="number" class="goal-input" placeholder="e.g., 5 kg" id="weightGoal">
+                <button class="goal-btn" onclick="saveGoal('Weight Loss')">Save Goal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress">
+        <h2 class="section-title">Your Progress</h2>
+        <div class="progress-container">
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span class="progress-label">Steps Progress</span>
+                    <span class="progress-percentage" id="stepsProgress">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="stepsBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span class="progress-label">Calories Progress</span>
+                    <span class="progress-percentage" id="caloriesProgress">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="caloriesBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="progress-item">
+                <div class="progress-header">
+                    <span class="progress-label">Workout Minutes</span>
+                    <span class="progress-percentage" id="workoutProgress">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="workoutBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile">
+        <h2 class="section-title">Your Profile</h2>
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-info">
+                    <div class="info-item">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">Aditya Kumar</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">28</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Weight</div>
+                        <div class="info-value">75 kg</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Height</div>
+                        <div class="info-value">175 cm</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bmi-calculator">
+                <h3 class="bmi-title">BMI Calculator</h3>
+                <div class="bmi-inputs">
+                    <input type="number" class="goal-input" placeholder="Weight (kg)" id="bmiWeight">
+                    <input type="number" class="goal-input" placeholder="Height (cm)" id="bmiHeight">
+                </div>
+                <button class="goal-btn" onclick="calculateBMI()">Calculate BMI</button>
+                <div class="bmi-result" id="bmiResult">
+                    <div class="bmi-value" id="bmiValue"></div>
+                    <div class="bmi-category" id="bmiCategory"></div>
+                    <div class="bmi-message" id="bmiMessage"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FitTrack</h3>
+                <p>Your ultimate fitness companion for a healthier lifestyle.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#workouts">Workouts</a></li>
+                    <li><a href="#goals">Goals</a></li>
+                    <li><a href="#progress">Progress</a></li>
+                    <li><a href="#profile">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+                        <p>&copy; 2024 FitTrack. All rights reserved. Built with ❤️ for a healthier you.</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="index.js"></script>
+</body>
+</html>
